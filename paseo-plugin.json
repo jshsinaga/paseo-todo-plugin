@@ -1,0 +1,13 @@
+{
+  "id": "todo",
+  "name": "Agent Todo",
+  "description": "One clean, native-looking todo list for every agent harness in Paseo.",
+  "icon": "assets/icon.png",
+  "media": [
+    "assets/screenshot-running.png",
+    "assets/screenshot-done.png"
+  ],
+  "requirements": {
+    "paseo": ">=0.19.2"
+  }
+}
