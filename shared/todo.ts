@@ -52,15 +52,14 @@ export function summarizeTodos(items: TodoItem[]): { completed: number; total: n
   };
 }
 
-function normalizeToolName(name: string): string {
-  return name
-    .trim()
-    .replace(/[.\s-]+/g, "_")
-    .toLowerCase();
-}
+/** The plugin tool as providers report it, always under Paseo's own `paseo` namespace. */
+const PLUGIN_TOOL_NAMES = new Set([
+  "mcp__paseo__todo_write", // Claude
+  "paseo_todo_write", // OpenCode
+  "paseo.todo_write", // Codex
+]);
 
-/** The plugin tool as providers report it (`paseo_todo_write`, `mcp__paseo__todo_write`, `paseo.todo_write`). */
+/** Exact match only: another server's `todo_write` must not be approved or hidden. */
 export function isPluginTodoToolName(name: string): boolean {
-  const normalized = normalizeToolName(name);
-  return normalized !== "todo_write" && normalized.endsWith("_todo_write");
+  return PLUGIN_TOOL_NAMES.has(name);
 }

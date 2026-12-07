@@ -79,4 +79,13 @@ describe("isPluginTodoToolName", () => {
     expect(isPluginTodoToolName("update_plan")).toBe(false);
     expect(isPluginTodoToolName("my_todo_writer")).toBe(false);
   });
+
+  it("does not match a todo_write that belongs to someone else", () => {
+    expect(isPluginTodoToolName("mcp__other__todo_write")).toBe(false);
+    expect(isPluginTodoToolName("mcp__not_paseo__todo_write")).toBe(false);
+    expect(isPluginTodoToolName("other_todo_write")).toBe(false);
+    expect(isPluginTodoToolName("my_paseo_todo_write")).toBe(false);
+    expect(isPluginTodoToolName("other.todo_write")).toBe(false);
+    expect(isPluginTodoToolName("paseo-todo-write")).toBe(false);
+  });
 });
