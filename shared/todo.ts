@@ -52,14 +52,28 @@ export function summarizeTodos(items: TodoItem[]): { completed: number; total: n
   };
 }
 
-/** The plugin tool as providers report it, always under Paseo's own `paseo` namespace. */
+/** The plugin tool as providers report it in a timeline. */
 const PLUGIN_TOOL_NAMES = new Set([
   "mcp__paseo__todo_write", // Claude
   "paseo_todo_write", // OpenCode
   "paseo.todo_write", // Codex
 ]);
 
-/** Exact match only: another server's `todo_write` must not be approved or hidden. */
+/**
+ * Names that carry the owning server. OpenCode joins the server and tool names with `_`,
+ * so `paseo_todo_write` cannot prove it is this plugin's tool.
+ */
+const OWNED_TOOL_NAMES = new Set([
+  "mcp__paseo__todo_write", // Claude: `mcp__<server>__<tool>`
+  "paseo.todo_write", // Codex: `<namespace>.<tool>`
+]);
+
+/** Exact match only: a provider's own `todo_write` must not be hidden. */
 export function isPluginTodoToolName(name: string): boolean {
   return PLUGIN_TOOL_NAMES.has(name);
+}
+
+/** Exact match on a name that proves the tool belongs to Paseo's own server. */
+export function isOwnedTodoToolName(name: string): boolean {
+  return OWNED_TOOL_NAMES.has(name);
 }

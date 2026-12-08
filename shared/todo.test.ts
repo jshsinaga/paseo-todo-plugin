@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  isOwnedTodoToolName,
   isPluginTodoToolName,
   summarizeTodos,
   todoListSchema,
@@ -87,5 +88,18 @@ describe("isPluginTodoToolName", () => {
     expect(isPluginTodoToolName("my_paseo_todo_write")).toBe(false);
     expect(isPluginTodoToolName("other.todo_write")).toBe(false);
     expect(isPluginTodoToolName("paseo-todo-write")).toBe(false);
+  });
+});
+
+describe("isOwnedTodoToolName", () => {
+  it("matches names that carry Paseo's own server", () => {
+    expect(isOwnedTodoToolName("mcp__paseo__todo_write")).toBe(true);
+    expect(isOwnedTodoToolName("paseo.todo_write")).toBe(true);
+  });
+
+  it("does not match a name that cannot prove which server owns the tool", () => {
+    expect(isOwnedTodoToolName("paseo_todo_write")).toBe(false);
+    expect(isOwnedTodoToolName("todo_write")).toBe(false);
+    expect(isOwnedTodoToolName("other_todo_write")).toBe(false);
   });
 });

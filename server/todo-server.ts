@@ -8,7 +8,7 @@ import { z } from "zod";
 import {
   MAX_LIST_BYTES,
   TODO_ROW_KIND,
-  isPluginTodoToolName,
+  isOwnedTodoToolName,
   summarizeTodos,
   todoListSchema,
   validateTodoList,
@@ -89,9 +89,12 @@ export function createTodoServer() {
       };
     },
 
-    /** User-approved: only this plugin's tool, only on agents this plugin attached it to. */
+    /**
+     * User-approved: only this plugin's tool, only on agents this plugin attached it to,
+     * and only where the name proves the tool belongs to Paseo's own server.
+     */
     shouldAutoAllow(agentId: string, request: { kind: string; name: string }): boolean {
-      return attached.has(agentId) && request.kind === "tool" && isPluginTodoToolName(request.name);
+      return attached.has(agentId) && request.kind === "tool" && isOwnedTodoToolName(request.name);
     },
 
     /** A new turn gets its own box. */

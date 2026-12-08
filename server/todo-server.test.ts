@@ -174,10 +174,12 @@ describe("attach", () => {
     expect(todo.shouldAutoAllow("agent-1", { kind: "tool", name: "mcp__paseo__todo_write" })).toBe(
       true,
     );
+    expect(todo.shouldAutoAllow("agent-1", { kind: "tool", name: "paseo.todo_write" })).toBe(true);
     expect(todo.shouldAutoAllow("agent-1", { kind: "tool", name: "Write" })).toBe(false);
     expect(todo.shouldAutoAllow("agent-1", { kind: "tool", name: "mcp__other__todo_write" })).toBe(
       false,
     );
+    expect(todo.shouldAutoAllow("agent-1", { kind: "tool", name: "paseo_todo_write" })).toBe(false);
     expect(todo.shouldAutoAllow("agent-1", { kind: "plan", name: "mcp__paseo__todo_write" })).toBe(
       false,
     );

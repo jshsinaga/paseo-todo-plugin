@@ -20,7 +20,7 @@ There is nothing to configure. It needs Paseo 0.19.2 or later with plugins and a
 
 - Each agent receives the tool and a short instruction on when to use it. The instruction and the tool results go to your agent's provider, like the rest of the conversation.
 - Todo lists are saved in the agent's chat history on your Paseo host. The plugin makes no network requests and does not read your files.
-- The plugin approves permission requests for its own `todo_write` tool, so the agent does not stop to ask you. All other permissions are unchanged.
+- The plugin approves permission requests for its own `todo_write` tool on Claude Code and Codex, so the agent does not stop to ask you there. On OpenCode the permission name does not identify which server owns the tool, so Paseo asks you before the agent writes its list. All other permissions are unchanged.
 
 ## Limits
 

@@ -47,7 +47,8 @@ There is nothing to configure.
   skipped.
 - Agents use it for tasks with several steps, or when you ask for a todo list.
 - Each turn gets one box in the chat history.
-- Permission requests for `todo_write` are approved automatically. Other permissions are unchanged.
+- Permission requests for `todo_write` are approved automatically on Claude Code and Codex. On OpenCode
+  Paseo asks you, because the tool name does not identify its server. Other permissions are unchanged.
 - The plugin makes no network requests and does not read your files.
 
 ## Limits
